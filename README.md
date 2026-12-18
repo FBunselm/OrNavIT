@@ -1,6 +1,6 @@
 # OrNavIT
 
-OrNavIT is a Java 17 Swing application for database exploration and SQL execution.
+OrNavIT is a Java 8 Swing application for database exploration and SQL execution.
 
 ## Architecture
 

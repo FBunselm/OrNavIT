@@ -2,6 +2,7 @@ package com.ornavit.persistence.sql;
 
 import com.ornavit.domain.exception.OrNavItException;
 import com.ornavit.persistence.dialect.DatabaseDialect;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
@@ -17,7 +18,13 @@ public final class SqlStatementLoader {
             if (inputStream == null) {
                 throw new OrNavItException("SQL resource not found: " + resourceName);
             }
-            return new String(inputStream.readAllBytes(), StandardCharsets.UTF_8).strip();
+            ByteArrayOutputStream output = new ByteArrayOutputStream();
+            byte[] buffer = new byte[4096];
+            int bytesRead;
+            while ((bytesRead = inputStream.read(buffer)) != -1) {
+                output.write(buffer, 0, bytesRead);
+            }
+            return new String(output.toByteArray(), StandardCharsets.UTF_8).trim();
         } catch (IOException exception) {
             throw new OrNavItException("SQL resource could not be loaded: " + resourceName, exception);
         }

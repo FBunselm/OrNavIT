@@ -18,7 +18,7 @@ public final class SqlExecutionServiceImpl implements SqlExecutionService {
         Objects.requireNonNull(profile, "profile");
         Objects.requireNonNull(sql, "sql");
 
-        if (sql.isBlank()) {
+        if (sql.trim().isEmpty()) {
             throw new IllegalArgumentException("sql must not be blank");
         }
         return sqlRepository.execute(profile, new SqlStatement(sql));

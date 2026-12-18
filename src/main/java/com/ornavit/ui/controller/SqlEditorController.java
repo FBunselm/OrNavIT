@@ -5,7 +5,7 @@ import com.ornavit.domain.sql.QueryResult;
 import com.ornavit.logic.sql.SqlExecutionService;
 import com.ornavit.ui.component.ConnectionDialog;
 import com.ornavit.ui.component.ResultTable;
-import com.ornavit.ui.component.SqlEditorPane;
+import com.ornavit.ui.component.SqlEditorTab;
 import com.ornavit.ui.component.StatusBar;
 import java.util.Objects;
 import javax.swing.JOptionPane;
@@ -14,30 +14,30 @@ import javax.swing.SwingWorker;
 
 public final class SqlEditorController {
     private final SqlExecutionService sqlExecutionService;
-    private final SqlEditorPane sqlEditorPane;
+    private final SqlEditorTab sqlEditorTab;
     private final ResultTable resultTable;
     private final StatusBar statusBar;
     private ConnectionProfile connectionProfile;
 
     public SqlEditorController(
             SqlExecutionService sqlExecutionService,
-            SqlEditorPane sqlEditorPane,
+            SqlEditorTab sqlEditorTab,
             ResultTable resultTable,
             StatusBar statusBar) {
         this.sqlExecutionService = Objects.requireNonNull(sqlExecutionService, "sqlExecutionService");
-        this.sqlEditorPane = Objects.requireNonNull(sqlEditorPane, "sqlEditorPane");
+        this.sqlEditorTab = Objects.requireNonNull(sqlEditorTab, "sqlEditorTab");
         this.resultTable = Objects.requireNonNull(resultTable, "resultTable");
         this.statusBar = Objects.requireNonNull(statusBar, "statusBar");
     }
 
     public void execute() {
-        String sql = sqlEditorPane.sqlText();
-        if (sql.isBlank()) {
+        String sql = sqlEditorTab.getTextPane().getText();
+        if (sql.trim().isEmpty()) {
             statusBar.showMessage("Enter a SQL statement.");
             return;
         }
         if (connectionProfile == null) {
-            connectionProfile = ConnectionDialog.showDialog(sqlEditorPane);
+            connectionProfile = ConnectionDialog.showDialog(sqlEditorTab);
             if (connectionProfile == null) {
                 statusBar.showMessage("No connection configured.");
                 return;
@@ -67,7 +67,7 @@ public final class SqlEditorController {
         SwingUtilities.invokeLater(() -> {
             statusBar.showMessage("Execution failed.");
             JOptionPane.showMessageDialog(
-                    sqlEditorPane,
+                    sqlEditorTab,
                     exception.getCause() == null ? exception.getMessage() : exception.getCause().getMessage(),
                     "SQL execution failed",
                     JOptionPane.ERROR_MESSAGE);

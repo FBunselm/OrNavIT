@@ -14,7 +14,7 @@ class SqlStatementLoaderTest {
     void loadsConfiguredStatement() {
         String statement = loader.load(new GenericJdbcDialect(), "schema");
 
-        assertFalse(statement.isBlank());
+        assertFalse(statement.trim().isEmpty());
     }
 
     @Test

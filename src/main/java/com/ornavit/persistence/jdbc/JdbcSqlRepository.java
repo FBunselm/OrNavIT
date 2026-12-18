@@ -10,6 +10,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.Collections;
 import java.util.List;
 import java.util.Objects;
 
@@ -36,7 +37,7 @@ public final class JdbcSqlRepository implements SqlRepository {
                     return resultSetMapper.map(resultSet);
                 }
             }
-            return new QueryResult(List.of(), List.of());
+            return new QueryResult(Collections.emptyList(), Collections.emptyList());
         } catch (SQLException exception) {
             throw new OrNavItException("The SQL statement could not be executed.", exception);
         }

@@ -9,8 +9,8 @@ public final class ApplicationContext {
     private final SqlExecutionService sqlExecutionService;
 
     public ApplicationContext() {
-        var connectionFactory = new JdbcConnectionFactory();
-        var sqlRepository = new JdbcSqlRepository(connectionFactory);
+        JdbcConnectionFactory connectionFactory = new JdbcConnectionFactory();
+        JdbcSqlRepository sqlRepository = new JdbcSqlRepository(connectionFactory);
         sqlExecutionService = new SqlExecutionServiceImpl(sqlRepository);
     }
 
